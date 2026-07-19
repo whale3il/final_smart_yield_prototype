@@ -1,9 +1,9 @@
 import maize from "@/assets/crop-maize.jpg";
 import cassava from "@/assets/crop-cassava.svg";
-import soybean from "@/assets/crop-soybean.svg";
+import soybean from "@/assets/crop-soybean.jpg";
 import tomato from "@/assets/crop-tomato.jpg";
 import watermelon from "@/assets/crop-watermelon.jpg";
-import groundnut from "@/assets/crop-groundnut.svg";
+import groundnut from "@/assets/crop-groundnut.jpg";
 import {
   MAIZE, CASSAVA, TOMATO, GROUNDNUT, WATERMELON,
   SOYBEAN_INOCULATED, SOYBEAN_NONINOCULATED,
