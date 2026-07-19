@@ -1,0 +1,65 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky-sb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf3e6"/>
+      <stop offset="100%" stop-color="#dceada"/>
+    </linearGradient>
+    <linearGradient id="leafGrad-sb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5fa851"/>
+      <stop offset="100%" stop-color="#3f7a38"/>
+    </linearGradient>
+    <linearGradient id="podGrad-sb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4c07a"/>
+      <stop offset="100%" stop-color="#a8894a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#sky-sb)"/>
+  <rect y="480" width="800" height="120" fill="#7a5a3a" opacity="0.25"/>
+
+  <defs>
+    <g id="sb-trifoliate">
+      <!-- TRUE trifoliate leaf: exactly 3 oval leaflets from one point -- the trait that
+           visually distinguishes soybean from groundnut's 4-leaflet compound leaf -->
+      <line x1="0" y1="0" x2="0" y2="-18" stroke="#3f6b2f" stroke-width="2.5"/>
+      <ellipse cx="0" cy="-40" rx="14" ry="22" fill="url(#leafGrad-sb)" stroke="#2a5024" stroke-width="1.5"/>
+      <ellipse cx="-22" cy="-26" rx="14" ry="22" fill="url(#leafGrad-sb)" stroke="#2a5024" stroke-width="1.5" transform="rotate(-32 -22 -26)"/>
+      <ellipse cx="22" cy="-26" rx="14" ry="22" fill="url(#leafGrad-sb)" stroke="#2a5024" stroke-width="1.5" transform="rotate(32 22 -26)"/>
+    </g>
+
+    <g id="sb-podcluster">
+      <!-- fuzzy pods growing directly on the stem/branches, above ground and in tight clusters
+           -- unlike groundnut, where pods are buried underground -->
+      <ellipse cx="-7" cy="4" rx="6" ry="15" fill="url(#podGrad-sb)" stroke="#7a6030" stroke-width="1" transform="rotate(-14 -7 4)"/>
+      <ellipse cx="0" cy="0" rx="6" ry="16" fill="url(#podGrad-sb)" stroke="#7a6030" stroke-width="1"/>
+      <ellipse cx="7" cy="4" rx="6" ry="15" fill="url(#podGrad-sb)" stroke="#7a6030" stroke-width="1" transform="rotate(14 7 4)"/>
+    </g>
+
+    <g id="sb-plant">
+      <!-- upright, bushy habit -- stands 30-100cm tall, unlike groundnut's low spreading form -->
+      <path d="M400,480 C399,430 400,380 400,330 C400,290 401,250 400,210" stroke="#4a7a38" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M400,410 C380,400 365,392 355,385" stroke="#4a7a38" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M400,400 C420,388 435,378 445,368" stroke="#4a7a38" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M400,340 C382,330 368,320 358,312" stroke="#4a7a38" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M400,330 C418,318 432,308 442,298" stroke="#4a7a38" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+
+      <!-- pods clustered on the lower/mid stem, characteristic soybean fruiting pattern -->
+      <use href="#sb-podcluster" x="358" y="410" transform="scale(1.1)"/>
+      <use href="#sb-podcluster" x="443" y="405" transform="scale(1.05) rotate(10)"/>
+      <use href="#sb-podcluster" x="378" y="440" transform="scale(0.95) rotate(-8)"/>
+
+      <!-- trifoliate leaves along the upper stem -->
+      <use href="#sb-trifoliate" x="355" y="385" transform="scale(1.05) rotate(-10)"/>
+      <use href="#sb-trifoliate" x="445" y="368" transform="scale(1.1) rotate(12)"/>
+      <use href="#sb-trifoliate" x="358" y="312" transform="scale(1.0) rotate(-6)"/>
+      <use href="#sb-trifoliate" x="442" y="298" transform="scale(1.05) rotate(8)"/>
+      <use href="#sb-trifoliate" x="400" y="210" transform="scale(1.15)"/>
+    </g>
+  </defs>
+
+  <use href="#sb-plant" x="0" y="0"/>
+
+  <ellipse cx="400" cy="486" rx="90" ry="16" fill="#6a4e30" opacity="0.4"/>
+
+  <text x="400" y="565" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#3f5a35" opacity="0.55">Soybean (Glycine max) — true trifoliate leaf, pods cluster above ground</text>
+</svg>

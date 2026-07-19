@@ -1,0 +1,90 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf3e6"/>
+      <stop offset="100%" stop-color="#dceada"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5fa851"/>
+      <stop offset="100%" stop-color="#3f7a38"/>
+    </linearGradient>
+    <linearGradient id="leafGradBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a8f42"/>
+      <stop offset="100%" stop-color="#2f6a2c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <rect y="480" width="800" height="120" fill="#7a5a3a" opacity="0.25"/>
+
+  <!-- Background cassava plants (softly blurred field feel) -->
+  <g opacity="0.55">
+    <use href="#cassava-plant" x="90" y="60" transform="scale(0.62)"/>
+    <use href="#cassava-plant" x="560" y="90" transform="scale(0.58)"/>
+    <use href="#cassava-plant" x="330" y="30" transform="scale(0.5)"/>
+  </g>
+
+  <!-- Definition of one cassava plant: woody stem + palmate leaves -->
+  <defs>
+    <g id="cassava-leaf">
+      <!-- A single palmate leaf: 7 narrow pointed lobes radiating from the petiole tip -->
+      <g stroke="#2a5024" stroke-width="2" stroke-linejoin="round">
+        <path d="M0,0 L-10,-70 C-16,-90 -8,-108 0,-118 C8,-108 16,-90 10,-70 Z" fill="url(#leafGrad)"/>
+        <path d="M0,0 L-42,-58 C-56,-74 -58,-94 -50,-108 C-34,-98 -18,-78 -8,-58 Z" fill="url(#leafGrad)" transform="rotate(-8)"/>
+        <path d="M0,0 L42,-58 C56,-74 58,-94 50,-108 C34,-98 18,-78 8,-58 Z" fill="url(#leafGrad)" transform="rotate(8)"/>
+        <path d="M0,0 L-64,-30 C-82,-38 -94,-54 -92,-72 C-72,-68 -50,-52 -34,-32 Z" fill="url(#leafGradBack)" transform="rotate(-16)"/>
+        <path d="M0,0 L64,-30 C82,-38 94,-54 92,-72 C72,-68 50,-52 34,-32 Z" fill="url(#leafGradBack)" transform="rotate(16)"/>
+        <path d="M0,0 L-70,4 C-90,4 -104,-8 -106,-26 C-86,-28 -60,-18 -40,-4 Z" fill="url(#leafGradBack)" transform="rotate(-26)"/>
+        <path d="M0,0 L70,4 C90,4 104,-8 106,-26 C86,-28 60,-18 40,-4 Z" fill="url(#leafGradBack)" transform="rotate(26)"/>
+      </g>
+      <!-- leaf veins -->
+      <g stroke="#dff0d8" stroke-width="1.2" opacity="0.55" fill="none">
+        <path d="M0,0 L0,-112"/>
+        <path d="M0,0 L-46,-96"/>
+        <path d="M0,0 L46,-96"/>
+      </g>
+    </g>
+
+    <g id="cassava-plant">
+      <!-- woody stem with characteristic node scars -->
+      <path d="M400,480 C398,420 404,360 400,300 C397,260 403,220 400,180" stroke="#8a6a42" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <g stroke="#6a4e2e" stroke-width="2" opacity="0.6">
+        <line x1="386" y1="440" x2="414" y2="440"/>
+        <line x1="386" y1="380" x2="414" y2="380"/>
+        <line x1="386" y1="320" x2="414" y2="320"/>
+        <line x1="386" y1="260" x2="414" y2="260"/>
+      </g>
+      <!-- leaves at nodes going up the stem, alternating sides, on long petioles -->
+      <line x1="400" y1="440" x2="330" y2="400" stroke="#5a8a3e" stroke-width="5"/>
+      <use href="#cassava-leaf" x="330" y="400" transform="translate(-3,-3) scale(0.85) rotate(-6)"/>
+
+      <line x1="400" y1="440" x2="470" y2="410" stroke="#5a8a3e" stroke-width="5"/>
+      <use href="#cassava-leaf" x="470" y="410" transform="scale(0.9) rotate(10)"/>
+
+      <line x1="400" y1="380" x2="320" y2="340" stroke="#5a8a3e" stroke-width="5"/>
+      <use href="#cassava-leaf" x="320" y="340" transform="scale(0.95) rotate(-14)"/>
+
+      <line x1="400" y1="370" x2="480" y2="330" stroke="#5a8a3e" stroke-width="5"/>
+      <use href="#cassava-leaf" x="480" y="330" transform="scale(1) rotate(12)"/>
+
+      <line x1="400" y1="300" x2="340" y2="250" stroke="#5a8a3e" stroke-width="5"/>
+      <use href="#cassava-leaf" x="340" y="250" transform="scale(1.05) rotate(-10)"/>
+
+      <line x1="400" y1="280" x2="460" y2="230" stroke="#5a8a3e" stroke-width="5"/>
+      <use href="#cassava-leaf" x="460" y="230" transform="scale(1.1) rotate(14)"/>
+
+      <line x1="400" y1="220" x2="400" y2="160" stroke="#5a8a3e" stroke-width="5"/>
+      <use href="#cassava-leaf" x="400" y="160" transform="scale(1.15) rotate(2)"/>
+    </g>
+  </defs>
+
+  <!-- Foreground hero plant -->
+  <use href="#cassava-plant" x="0" y="0"/>
+
+  <!-- Ground / mounded planting row, typical of cassava cultivation -->
+  <ellipse cx="400" cy="486" rx="120" ry="18" fill="#6a4e30" opacity="0.5"/>
+  <ellipse cx="220" cy="500" rx="90" ry="14" fill="#6a4e30" opacity="0.4"/>
+  <ellipse cx="590" cy="500" rx="90" ry="14" fill="#6a4e30" opacity="0.4"/>
+
+  <text x="400" y="565" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#3f5a35" opacity="0.55">Cassava (Manihot esculenta) — palmate leaf, woody stem</text>
+</svg>

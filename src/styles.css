@@ -1,0 +1,129 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-earth: var(--earth);
+  --color-leaf: var(--leaf);
+  --color-sky: var(--sky);
+  --color-sun: var(--sun);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.9rem;
+
+  /* Agriculture palette */
+  --background: oklch(0.99 0.005 120);
+  --foreground: oklch(0.22 0.03 150);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.03 150);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.03 150);
+
+  /* #2E7D32 primary green */
+  --primary: oklch(0.52 0.14 145);
+  --primary-foreground: oklch(0.99 0.005 120);
+  /* #66BB6A light green */
+  --primary-soft: oklch(0.74 0.14 145);
+
+  --secondary: oklch(0.96 0.01 140);
+  --secondary-foreground: oklch(0.28 0.05 150);
+
+  --muted: oklch(0.965 0.008 130);
+  --muted-foreground: oklch(0.48 0.02 145);
+
+  --accent: oklch(0.94 0.04 140);
+  --accent-foreground: oklch(0.28 0.06 150);
+
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.92 0.01 135);
+  --input: oklch(0.92 0.01 135);
+  --ring: oklch(0.52 0.14 145);
+
+  /* Extras */
+  --earth: oklch(0.5 0.09 55);       /* earth brown */
+  --leaf: oklch(0.74 0.14 145);
+  --sky: oklch(0.72 0.09 230);
+  --sun: oklch(0.82 0.14 85);
+
+  --chart-1: oklch(0.52 0.14 145);
+  --chart-2: oklch(0.74 0.14 145);
+  --chart-3: oklch(0.72 0.09 230);
+  --chart-4: oklch(0.82 0.14 85);
+  --chart-5: oklch(0.5 0.09 55);
+
+  --sidebar: oklch(0.98 0.005 130);
+  --sidebar-foreground: oklch(0.22 0.03 150);
+  --sidebar-primary: oklch(0.52 0.14 145);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.94 0.04 140);
+  --sidebar-accent-foreground: oklch(0.28 0.06 150);
+  --sidebar-border: oklch(0.92 0.01 135);
+  --sidebar-ring: oklch(0.52 0.14 145);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility soft-shadow {
+  box-shadow:
+    0 1px 2px -1px oklch(0.22 0.03 150 / 0.06),
+    0 8px 24px -12px oklch(0.22 0.03 150 / 0.12);
+}
+
+@utility ring-leaf {
+  box-shadow: 0 0 0 2px var(--color-primary), 0 12px 32px -12px oklch(0.52 0.14 145 / 0.35);
+}
