@@ -349,7 +349,7 @@ function PredictPage() {
   const [limitingNote, setLimitingNote] = useState<string | null>(null);
   const [dataSource, setDataSource] = useState<"live" | "manual">("live");
 
-  const live = useLiveReadings(crop.slug, dataSource === "live");
+const live = useLiveReadings("default", dataSource === "live");
 
   // When a real NodeMCU reading arrives in live mode, adopt it into the editable
   // inputs (still overridable by hand -- see updateInput below).
