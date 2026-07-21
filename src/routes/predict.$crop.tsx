@@ -469,11 +469,22 @@ const live = useLiveReadings("default", dataSource === "live");
     });
   };
 
-  const overallStatus = useMemo((): {
-    label: string;
-    tone: Prediction["status"]["tone"];
-    icon: React.ReactNode;
-  } => {
+  const maxYield =
+  crop.slug === "maize" ? 10 :
+  crop.slug === "tomato" ? 35 :
+  crop.slug === "watermelon" ? 28 :
+  crop.slug === "groundnut" ? 3 :
+  crop.slug === "soybean" ? 3 :
+  10;
+
+const overallStatus = useMemo((): {
+  label: string;
+  tone: Prediction["status"]["tone"];
+  icon: React.ReactNode;
+} => {
+
+  // If no prediction yet, keep the old logic
+  if (!prediction) {
     const okTemp = inputs.temp >= 20 && inputs.temp <= 34;
     const okHum = inputs.humidity >= 50 && inputs.humidity <= 85;
     const okMoist = inputs.moisture >= 40 && inputs.moisture <= 80;
@@ -481,14 +492,39 @@ const live = useLiveReadings("default", dataSource === "live");
     const okN = inputs.nitrogen >= 60;
     const okP = inputs.phosphorus >= 25;
     const okK = inputs.potassium >= 100;
+
     const score = [okTemp, okHum, okMoist, okPh, okN, okP, okK].filter(Boolean).length;
+
     if (score >= 6)
       return { label: "Excellent", tone: "excellent", icon: <CloudSun className="h-8 w-8" /> };
-    if (score >= 4) return { label: "Good", tone: "good", icon: <CloudSun className="h-8 w-8" /> };
+
+    if (score >= 4)
+      return { label: "Good", tone: "good", icon: <CloudSun className="h-8 w-8" /> };
+
     if (score >= 2)
       return { label: "Needs Attention", tone: "average", icon: <Activity className="h-8 w-8" /> };
-    return { label: "Needs Attention", tone: "low", icon: <Activity className="h-8 w-8" /> };
-  }, [inputs]);
+
+    return { label: "Poor", tone: "low", icon: <Activity className="h-8 w-8" /> };
+  }
+
+  // Once prediction exists, base the status on predicted yield
+  const percent = (prediction.predictedYield / maxYield) * 100;
+
+  if (percent >= 90)
+    return { label: "Excellent", tone: "excellent", icon: <CloudSun className="h-8 w-8" /> };
+
+  if (percent >= 70)
+    return { label: "Good", tone: "good", icon: <CloudSun className="h-8 w-8" /> };
+
+  if (percent >= 50)
+    return { label: "Average", tone: "average", icon: <Activity className="h-8 w-8" /> };
+
+  if (percent >= 30)
+    return { label: "Poor", tone: "low", icon: <Activity className="h-8 w-8" /> };
+
+  return { label: "Critical", tone: "low", icon: <Activity className="h-8 w-8" /> };
+
+}, [inputs, prediction, maxYield]);
 
   const sensorCards = [
     {
