@@ -9,7 +9,7 @@ export function SiteFooter() {
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-foreground">
               <Sprout className="h-5 w-5" />
             </span>
-            <span className="font-semibold">Smart Crop Yield Prediction System</span>
+            <span className="font-semibold">Smart Agricultural Yield Prediction System</span>
           </div>
           <p className="mt-3 max-w-sm text-sm text-muted-foreground">
               Machine Learning-Based Crop Yield Prediction Using Real-Time Soil and Environmental Parameters Acquired from an ESP32-Based Sensing System          </p>
@@ -40,7 +40,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-border/60 py-5 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Smart Crop Yield Prediction System · Academic Project ·{" "}
+        © {new Date().getFullYear()} Smart Agricultural Yield Prediction System · Academic Project ·{" "}
         <span className="inline-flex items-center gap-1">
           Designed by Cloudflare D.whale  <BadgeCheck className="h-3 w-3 text-primary" />
         </span>
