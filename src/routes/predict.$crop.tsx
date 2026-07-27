@@ -508,7 +508,7 @@ const overallStatus = useMemo((): {
   }
 
   // Once prediction exists, base the status on predicted yield
-  const percent = (prediction.predictedYield / maxYield) * 100;
+  const percent = (prediction.yield / maxYield) * 100;
 
   if (percent >= 90)
     return { label: "Excellent", tone: "excellent", icon: <CloudSun className="h-8 w-8" /> };
