@@ -25,7 +25,16 @@ export function SiteFooter() {
               <BadgeCheck className="h-3 w-3" />
             </span>
           </p>
-          <p className="text-muted-foreground">Abdulganiy Abdusobur Adesina </p>
+          <p className="mt-2 flex items-center gap-1.5 text-muted-foreground">
+            <span>Abdulganiy Abdusobur Adesina</span>
+            <span
+              title="Original creator of this project"
+              className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary"
+            >
+              <BadgeCheck className="h-3 w-3" />
+            </span>
+          </p>
+          {/* <p className="text-muted-foreground">Abdulganiy Abdusobur Adesina </p> */}
           <p className="mt-2 text-muted-foreground">Final Year Project</p>
           <p className="text-muted-foreground">Department of Computer Engineering</p>
         </div>
