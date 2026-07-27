@@ -10,7 +10,7 @@ export function SiteHeader() {
             <Sprout className="h-5 w-5" />
           </span>
           <span className="flex flex-col leading-tight">
-            <span className="text-sm font-semibold tracking-tight">CropYield AI</span>
+            <span className="text-sm font-semibold tracking-tight">smartYield</span>
             <span className="text-[11px] text-muted-foreground">Smart Farming Platform</span>
           </span>
         </Link>
