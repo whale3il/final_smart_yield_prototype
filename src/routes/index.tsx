@@ -21,7 +21,7 @@ function Landing() {
               <Wifi className="h-3.5 w-3.5" /> IoT · Machine Learning · Real-time
             </span>
             <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] text-foreground sm:text-5xl lg:text-6xl">
-              Smart Crop Yield <span className="text-primary">Prediction</span> System
+              Smart <span className="text-primary">Agricultural</span>  Yield <span className="text-primary">Prediction</span> System
             </h1>
             <p className="mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
               Machine Learning based crop yield prediction using real-time soil and
