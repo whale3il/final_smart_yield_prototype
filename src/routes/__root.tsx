@@ -77,10 +77,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Smart Crop Yield Prediction System" },
+      { title: "Smart Agricultural Yield Prediction System" },
       { name: "description", content: "Machine learning powered crop yield prediction using real-time soil and environmental IoT sensor data." },
       { name: "author", content: "Isiaka Sheriffdeen Olawale & Abdulganiy Abdusobur Adesina" },
-      { property: "og:title", content: "Smart Crop Yield Prediction System" },
+      { property: "og:title", content: "" },
       { property: "og:description", content: "ML-based crop yield prediction using real-time soil and environmental parameters." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
